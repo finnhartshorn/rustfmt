@@ -2280,6 +2280,31 @@ fn main() {
 ```
 
 
+## `preserve_line_breaks`
+
+Keep the line breaks in the source, in the way `gofmt` does. Long lines are not split and short lines are not joined.
+
+Apart from import sorting, only whitespace changes: indentation, spacing around common punctuation, trailing whitespace and runs of blank lines. Line width options, module sorting and other rewrites do not apply.
+
+Imports are sorted as controlled by [`reorder_imports`](#reorder_imports). Lists which contain comments keep their order.
+
+Operators which share a line with their operands are spaced as usual, so `a -b` becomes `a - b` and `- b` becomes `-b`.
+
+- **Default value**: `false`
+- **Possible values**: `true`, `false`
+- **Stable**: Yes
+
+#### `true`:
+
+<!-- ignore -->
+```rust
+fn main() {
+    let total = items.iter().map(|x| x * 2).sum::<u32>();
+    foo(a,
+        b);
+}
+```
+
 ## `reorder_impl_items`
 
 Reorder impl items. `type` and `const` are put first, then macros and methods.

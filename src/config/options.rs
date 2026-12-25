@@ -735,6 +735,7 @@ config_option_with_style_edition_default!(
     RequiredVersion, String, _ => env!("CARGO_PKG_VERSION").to_owned();
     UnstableFeatures, bool, _ => false;
     DisableAllFormatting, bool, _ => false;
+    PreserveLineBreaks, bool, _ => false;
     SkipChildren, bool, _ => false;
     HideParseErrors, bool, _ => false;
     ShowParseErrors, bool, _ => true;

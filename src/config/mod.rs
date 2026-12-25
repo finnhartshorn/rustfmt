@@ -182,6 +182,8 @@ create_config! {
     unstable_features: UnstableFeatures, false,
             "Enables unstable features. Only available on nightly channel";
     disable_all_formatting: DisableAllFormatting, true, "Don't reformat anything";
+    preserve_line_breaks: PreserveLineBreaks, true, "Keep the line breaks in the source and only \
+        fix indentation and spacing";
     skip_children: SkipChildren, false, "Don't reformat out of line modules";
     hide_parse_errors: HideParseErrors, false, "Hide errors from the parser";
     show_parse_errors: ShowParseErrors, false, "Show errors from the parser (unstable)";
@@ -829,6 +831,7 @@ color = "Auto"
 required_version = "{}"
 unstable_features = false
 disable_all_formatting = false
+preserve_line_breaks = false
 skip_children = false
 show_parse_errors = true
 error_on_line_overflow = false
@@ -922,6 +925,7 @@ color = "Auto"
 required_version = "{}"
 unstable_features = false
 disable_all_formatting = false
+preserve_line_breaks = false
 skip_children = false
 show_parse_errors = true
 error_on_line_overflow = false

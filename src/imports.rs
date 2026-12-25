@@ -427,7 +427,7 @@ impl UseTree {
     // use-statements. This should not be a problem, though, since we have
     // already tried to extract comment and observed that there are no comment
     // around the given use item, and the span will not be used afterward.
-    fn from_path(path: Vec<UseSegment>, span: Span) -> UseTree {
+    pub(crate) fn from_path(path: Vec<UseSegment>, span: Span) -> UseTree {
         UseTree {
             path,
             span,

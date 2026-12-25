@@ -210,6 +210,9 @@ impl<'a, T: FormatHandler + 'a> FormatContext<'a, T> {
         is_macro_def: bool,
     ) -> Result<(), ErrorKind> {
         let snippet_provider = self.psess.snippet_provider(module.span);
+        if self.config.preserve_line_breaks() {
+            return self.format_file_preserving(path, snippet_provider.entire_snippet());
+        }
         let mut visitor = FmtVisitor::from_psess(
             &self.psess,
             self.config,
@@ -266,6 +269,17 @@ impl<'a, T: FormatHandler + 'a> FormatContext<'a, T> {
             visitor.buffer.to_owned(),
             &mut self.report,
         )
+    }
+
+    // Formats a single file without moving any of its line breaks.
+    fn format_file_preserving(&mut self, path: FileName, source: &str) -> Result<(), ErrorKind> {
+        let file_lines = self.config.file_lines();
+        let mut result = crate::preserve::format(source, self.config, &|line| {
+            file_lines.contains_line(&path, line)
+        });
+        apply_newline_style(self.config.newline_style(), &mut result, source);
+        self.handler
+            .handle_formatted_file(&self.psess, path, result, &mut self.report)
     }
 }
 
